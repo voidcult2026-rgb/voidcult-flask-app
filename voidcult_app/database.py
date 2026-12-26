@@ -21,9 +21,9 @@ class PG:
         s=re.sub(r'INSERT OR IGNORE INTO', 'INSERT INTO', s, flags=re.I)
         ignore = 'INSERT OR IGNORE' in sql.upper()
         s=s.replace('?','%s')
-        s=re.sub(r"date\(created_at\)=date\('now'\)", "created_at::date=CURRENT_DATE", s)
-        s=re.sub(r"strftime\('%Y-%m',created_at\)=strftime\('%Y-%m','now'\)", "to_char(created_at,'YYYY-MM')=to_char(CURRENT_DATE,'YYYY-MM')", s)
-        s=re.sub(r"date\(created_at\) as d", "created_at::date::text as d", s)
+        s=re.sub(r"date\(created_at\)=date\('now'\)", "created_at::timestamp::date=CURRENT_DATE", s)
+        s=re.sub(r"strftime\('%Y-%m',created_at\)=strftime\('%Y-%m','now'\)", "to_char(created_at::timestamp,'YYYY-MM')=to_char(CURRENT_DATE,'YYYY-MM')", s)
+        s=re.sub(r"date\(created_at\) as d", "created_at::timestamp::date::text as d", s)
         s=re.sub(r"date\('now','-13 days'\)", "(CURRENT_DATE - INTERVAL '13 days')::text", s)
         s=re.sub(r"MAX\(stock - %s, 0\)", "GREATEST(stock - %s, 0)", s)
         if ignore and 'ON CONFLICT' not in s.upper(): s=s.rstrip(';')+' ON CONFLICT DO NOTHING'
