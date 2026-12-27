@@ -1,20 +1,13 @@
-"""
-app.py — VOID CULT Flask application entry point.
-
-Run locally:
-    pip install flask pillow requests
-    python app.py
-Then visit http://127.0.0.1:5000
-Admin panel: http://127.0.0.1:5000/admin/login  (admin@voidcult.com / ChangeMe123!)
-
-CHANGE THE ADMIN PASSWORD IMMEDIATELY — see README.md.
-"""
-from flask import Flask, session, request
-from config import Config
+"""app.py — VOID CULT Flask application entry point."""
 import os
-from database import close_db, init_db, get_db
+
+from flask import Flask, session
+
+from config import Config
+from database import close_db, init_db
 from utils.security import generate_csrf_token, current_user
 from utils.helpers import get_setting
+
 
 def create_app():
     app = Flask(__name__)
@@ -30,15 +23,15 @@ def create_app():
     from routes.auth import bp as auth_bp
     from routes.cart import bp as cart_bp
     from admin.routes import bp as admin_bp
+    from admin2 import bp as admin2_bp
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(cart_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(admin2_bp)
 
     @app.context_processor
     def inject_globals():
-        """Available in every template: csrf token, cart count, logged-in user,
-        and site-wide settings for navbar/footer/announcement bar."""
         cart = session.get('cart', [])
         return {
             'csrf_token_global': generate_csrf_token(),
@@ -54,6 +47,7 @@ def create_app():
         return render_template('404.html'), 404
 
     return app
+
 
 app = create_app()
 
