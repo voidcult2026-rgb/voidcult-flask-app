@@ -18,6 +18,8 @@ bp = Blueprint('admin', __name__, url_prefix='/admin')
 @bp.route('/login', methods=['GET', 'POST'])
 @csrf_protect
 def login():
+    if request.method == 'GET' and session.get('is_admin'):
+        return redirect('/admin2')
     if request.method == 'POST':
         db = get_db()
         email = request.form.get('email', '').strip().lower()
@@ -26,7 +28,7 @@ def login():
         if user and check_password_hash(user['password_hash'], password):
             session['user_id'] = user['id']
             session['is_admin'] = True
-            return redirect(url_for('admin.dashboard'))
+            return redirect('/admin2')
         flash('Invalid admin credentials.', 'error')
         return redirect(url_for('admin.login'))
     return render_template('admin/login.html', csrf_token=generate_csrf_token())

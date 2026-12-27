@@ -1,25 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Login — VOID CULT</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
-</head>
-<body>
-<div class="login-box">
-  <span class="display">VOID CULT</span>
-  <span class="sub">Admin Console</span>
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
-  {% endwith %}
-  <form method="post">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
-    <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
-    <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;">Sign In</button>
-  </form>
-  <p style="text-align:center;margin-top:16px;font-size:11px;color:var(--gray);">Default: admin@voidcult.com / ChangeMe123! — change this immediately.</p>
-</div>
-</body>
-</html>
+<!doctype html>
+<!-- VOID-CULT-NEW-LOGIN v2 storm-dress -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOID CULT — Admin Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(165deg,#000,#1A0826 55%,#6A0DAD);overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden}
+.dresses{position:absolute;inset:-12%;opacity:.20;display:flex;flex-wrap:wrap;gap:30px;transform:rotate(-8deg) scale(1.15)}
+.dresses svg{width:112px;height:112px;stroke:#fff;fill:none;stroke-width:2.4}
+.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 25%,rgba(0,0,0,.82) 100%)}
+.rain{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.07) 26px 27px,transparent 27px 54px);animation:rain .5s linear infinite}
+@keyframes rain{to{transform:translateY(54px)}}
+.bolt{position:fixed;top:-10px;left:50%;z-index:1;font-size:150px;color:#fff;text-shadow:0 0 34px #c9a7ff,0 0 100px #6A0DAD;opacity:0;transform:translateX(-50%);pointer-events:none}
+body.flash .bolt{animation:bolt .55s ease-out}body.flash{animation:shake .4s}
+@keyframes bolt{0%{opacity:0}15%{opacity:1}35%{opacity:.15}55%{opacity:1}100%{opacity:0}}
+@keyframes shake{25%{transform:translateX(2px)}60%{transform:translateX(-2px)}}
+main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(38px,11vw,64px);letter-spacing:3px;margin:0;text-align:center;text-shadow:0 0 30px rgba(106,13,173,.9)}
+.sub{color:#d8ccff;margin:8px 0 22px;text-align:center}
+.card{width:min(420px,100%);background:rgba(10,5,20,.66);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+label{display:block;font-size:13px;color:#d8ccff;margin:14px 0 6px}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.5);color:#fff;font-size:16px}
+button{width:100%;margin-top:20px;padding:16px;border:0;border-radius:999px;background:#6A0DAD;color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 0 26px rgba(106,13,173,.8)}
+.flash-msg{background:rgba(120,10,30,.75);border:1px solid #ff5c7a;padding:12px;border-radius:12px;text-align:center}
+.hint{margin-top:16px;font-size:13px;color:#cfc4f5;text-align:center}
+</style></head><body>
+<div class="bg" aria-hidden="true"><div class="dresses" id="dresses"></div><div class="rain"></div></div>
+<div class="bolt" aria-hidden="true">ϟ</div>
+<main>
+<h1>VOID CULT</h1><p class="sub">Admin Console ϟ tap the sky, lightning answers</p>
+<section class="card">
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}{% for category, message in messages %}<div class="flash-msg {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+{% endwith %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Email</label><input type="email" name="email" required autocomplete="username">
+<label>Password</label><input type="password" name="password" required autocomplete="current-password">
+<button type="submit">Enter the Void ϟ</button>
+</form>
+<p class="hint">Login panna pudhu full dashboard open aagum</p>
+</section></main>
+<script>
+const hoodie='<svg viewBox="0 0 100 100"><path d="M35 22 Q50 8 65 22 L82 34 L74 52 L68 46 L68 86 L32 86 L32 46 L26 52 L18 34 Z"/><path d="M38 24 Q50 36 62 24"/><path d="M40 70 L60 70 L56 84 L44 84 Z"/></svg>';
+document.getElementById('dresses').innerHTML=hoodie.repeat(60);
+addEventListener('pointerdown',e=>{if(e.target.closest('input,button,a'))return;document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')});
+</script></body></html>
