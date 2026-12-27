@@ -49,16 +49,16 @@ def create_app():
 
     @app.after_request
     def realistic_rain(resp):
-        # VOID-CULT-RAIN v5 realistic-canvas-rain: replace flat CSS rain on
-        # admin login + dashboard with canvas rain (see static/realistic-rain.js)
+        # VOID-CULT-RAIN v5 realistic-storm-cell: WebGL thundercloud storm on
+        # admin login + dashboard with canvas rain (see static/storm-scene.js)
         try:
             from flask import request
             if (request.path.startswith('/admin/login') or request.path.startswith('/admin2')) \
                and resp.mimetype == 'text/html' and resp.status_code == 200:
                 html = resp.get_data(as_text=True)
-                if 'realistic-rain' not in html and '</body>' in html:
+                if 'storm-scene' not in html and '</body>' in html:
                     tag = ('<style>.rain{display:none!important}</style>'
-                           '<script src="/static/realistic-rain.js?v=5" defer></script>')
+                           '<script src="/static/storm-scene.js?v=6" defer></script>')
                     resp.set_data(html.replace('</body>', tag + '</body>', 1))
         except Exception:
             pass
