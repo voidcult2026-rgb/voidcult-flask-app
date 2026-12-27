@@ -1,54 +1,103 @@
 <!doctype html>
+<!-- VOID-CULT-DYNAMIC v3 dashboard-live -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VOID CULT — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--c1:{{settings.get('bg_gradient_color1','#000000')}};--c2:{{settings.get('bg_gradient_color2','#1A0826')}};--c3:{{settings.get('bg_gradient_color3','#6A0DAD')}};--glow:{{settings.get('color_purple_glow','#6A0DAD')}}}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2) 55%,var(--c3));min-height:100vh}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#fff;min-height:100vh;
+background:linear-gradient(160deg,var(--c1),var(--c2) 50%,var(--c3) 85%,var(--c2));background-size:220% 220%;animation:bgmove 16s ease-in-out infinite alternate}
+@keyframes bgmove{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bg .dresses{position:absolute;inset:-10%;opacity:.16;display:flex;flex-wrap:wrap;gap:34px;transform:rotate(-8deg) scale(1.15)}
-.bg svg{width:110px;height:110px;stroke:#fff;fill:none;stroke-width:2.4}
-.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.28}
-.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 30%,rgba(0,0,0,.78) 100%)}
-.bolt{position:fixed;top:0;left:50%;z-index:1;font-size:120px;color:#fff;text-shadow:0 0 34px #c9a7ff,0 0 90px var(--glow);opacity:0;transform:translateX(-50%);pointer-events:none}
-body.flash .bolt{animation:bolt .55s ease-out}
-body.flash{animation:shake .4s}
-@keyframes bolt{0%{opacity:0}15%{opacity:1}35%{opacity:.15}55%{opacity:1}100%{opacity:0}}
+.bg .dresses{position:absolute;inset:-12%;opacity:.17;display:flex;flex-wrap:wrap;gap:34px;transform:rotate(-8deg) scale(1.15);will-change:transform;transition:transform .4s ease-out}
+.bg svg{width:110px;height:110px;stroke:#fff;fill:none;stroke-width:2.4;animation:floaty 5.5s ease-in-out infinite}
+.bg svg:nth-child(3n){animation-delay:-2s;stroke:#d8b4fe}.bg svg:nth-child(5n){animation-delay:-3.4s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-15px) rotate(2deg)}}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.26;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.12) translateY(-2%)}}
+.orb{position:absolute;border-radius:50%;filter:blur(55px);opacity:.5;animation:orb 10s ease-in-out infinite alternate}
+.orb.a{width:360px;height:360px;background:var(--glow);top:-100px;left:-80px}.orb.b{width:280px;height:280px;background:#b5179e;bottom:-90px;right:-60px;animation-delay:-5s}
+@keyframes orb{to{transform:translate(60px,45px) scale(1.2)}}
+.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 28%,rgba(0,0,0,.8) 100%)}
+.bolt{position:fixed;top:-10px;left:50%;z-index:3;font-size:140px;line-height:1;color:#fff;text-shadow:0 0 34px #c9a7ff,0 0 100px var(--glow);opacity:0;transform:translateX(-50%);pointer-events:none}
+body.flash .bolt{animation:bolt .6s ease-out}body.flash main{animation:shake .4s}
+body.flash:after{content:"";position:fixed;inset:0;background:rgba(220,200,255,.24);z-index:2;pointer-events:none;animation:skyflash .5s ease-out forwards}
+@keyframes skyflash{to{opacity:0}}
+@keyframes bolt{0%{opacity:0;transform:translateX(-50%) scale(.8)}15%{opacity:1}35%{opacity:.15}55%{opacity:1;transform:translateX(-50%) scale(1.05)}100%{opacity:0}}
 @keyframes shake{25%{transform:translateX(2px)}60%{transform:translateX(-2px)}}
-main{position:relative;z-index:2;max-width:1080px;margin:auto;padding:22px 16px 90px}
-h1{font-family:"Archivo Black",sans-serif;letter-spacing:2px;margin:6px 0 2px;font-size:clamp(28px,7vw,46px)}
-.sub{color:#d8ccff;margin:0 0 20px}.card{background:rgba(10,5,20,.62);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:18px;margin:14px 0;backdrop-filter:blur(10px)}
+.ripple{position:fixed;z-index:3;width:14px;height:14px;border:2px solid #e9d5ff;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:rip .8s ease-out forwards}
+@keyframes rip{to{width:180px;height:180px;opacity:0}}
+.topbar{position:sticky;top:10px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;
+background:rgba(10,5,20,.66);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 16px;backdrop-filter:blur(14px);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.live{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:2px;color:#e9d5ff}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.55);opacity:.55}}
+.topbar a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;background:rgba(255,255,255,.12);padding:8px 13px;border-radius:999px}
+main{position:relative;z-index:4;max-width:1080px;margin:auto;padding:18px 16px 100px;perspective:1000px}
+h1{font-family:"Archivo Black",sans-serif;letter-spacing:2px;margin:16px 0 2px;font-size:clamp(30px,7.5vw,50px);
+background:linear-gradient(90deg,#fff,#c9a7ff,#fff,#ff8fab,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:250% 0}}
+.sub{color:#d8ccff;margin:0 0 20px}
+.card{background:rgba(10,5,20,.62);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:18px;margin:14px 0;backdrop-filter:blur(12px);
+box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;will-change:transform}
+.card:hover{border-color:rgba(201,167,255,.65);box-shadow:0 22px 52px rgba(0,0,0,.5),0 0 26px rgba(106,13,173,.45)}
+.reveal{opacity:0;transform:translateY(28px) scale(.985)}.reveal.in{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.9,.25,1.15)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-.stat b{display:block;font-size:28px}.stat span{color:#cfc4f5;font-size:13px}
-nav{display:flex;flex-wrap:wrap;gap:9px}nav a,.btn{background:rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-weight:600}
-.btn{background:var(--glow);border:0;cursor:pointer;width:100%;padding:15px;font-size:16px}
+.stat{overflow:hidden;position:relative}.stat:before{content:"";position:absolute;inset:auto -30% -70% -30%;height:90%;background:radial-gradient(ellipse,rgba(157,78,221,.55),transparent 70%);animation:orb 6s ease-in-out infinite alternate}
+.stat b{position:relative;display:block;font-size:30px}.stat span{position:relative;color:#cfc4f5;font-size:13px}
+.stat .bar{position:relative;height:5px;border-radius:99px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.stat .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#9d4edd,#ff8fab);transition:width 1.2s ease}
+nav{display:flex;flex-wrap:wrap;gap:9px}
+nav a,.btn{position:relative;overflow:hidden;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;padding:11px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-weight:600;transition:.22s}
+nav a:hover{transform:translateY(-2px);background:rgba(157,78,221,.45);box-shadow:0 8px 20px rgba(106,13,173,.5)}
+nav a:active{transform:scale(.96)}
+.btn{background:linear-gradient(90deg,var(--glow),#9d4edd,#b5179e);background-size:200% 100%;border:0;cursor:pointer;width:100%;padding:15px;font-size:16px;font-weight:800;animation:btnbg 4s ease-in-out infinite alternate}
+@keyframes btnbg{to{background-position:100% 0}}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.985)}
+.btn:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:sweep 3s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
 label{display:block;font-size:13px;color:#d8ccff;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font-size:16px}
-input[type=color]{height:52px;padding:4px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.row{grid-template-columns:1fr}.bg svg{width:78px;height:78px}}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.45);color:#fff;font-size:16px;transition:.22s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#c9a7ff;box-shadow:0 0 0 4px rgba(106,13,173,.4),0 0 20px rgba(106,13,173,.65);transform:scale(1.01)}
+input[type=color]{height:52px;padding:4px;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.bg svg{width:78px;height:78px}.topbar{font-size:12px}}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.14);text-align:left}
-.msg{background:#123d22;border:1px solid #2e7d4f;padding:12px;border-radius:12px}
+tbody tr,table tr{transition:.2s}table tr:hover td{background:rgba(157,78,221,.16)}
+.msg{background:#123d22;border:1px solid #2e7d4f;padding:12px;border-radius:12px;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+#preview{display:none;gap:10px;flex-wrap:wrap;margin-top:12px}
+#preview img{width:84px;height:104px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.35);animation:pop .45s both}
+.chip{display:inline-block;background:rgba(157,78,221,.35);border:1px solid rgba(201,167,255,.6);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;margin-top:10px}
+.fab{position:fixed;right:16px;bottom:18px;z-index:6;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#9d4edd,#b5179e);color:#fff;font-size:28px;text-decoration:none;box-shadow:0 14px 34px rgba(106,13,173,.75);animation:fabfloat 2.6s ease-in-out infinite}
+@keyframes fabfloat{50%{transform:translateY(-7px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<div class="bg" aria-hidden="true">
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div>
 {% if bg_images %}<img src="{{url_for('static',filename='uploads/products/'+bg_images[0])}}" alt="">{% endif %}
 <div class="dresses" id="dresses"></div></div>
-<div class="bolt" aria-hidden="true">ϟ</div>
+<div class="bolt" id="bolt" aria-hidden="true">ϟ</div>
 <main>
+<div class="topbar"><span class="live"><span class="dot"></span>LIVE · <span id="clock">--:--:--</span></span>
+<span><a href="#add-product">+ Product</a> <a href="#colors">Colours</a></span></div>
 <h1>VOID CULT</h1><p class="sub">Admin Dashboard · tap the sky, lightning answers ϟ</p>
 {% with msgs=get_flashed_messages(with_categories=true) %}{% for cat,m in msgs %}<p class="msg">{{m}}</p>{% endfor %}{% endwith %}
 
 <section class="grid">
-<div class="card stat"><b>{{stats.products}}</b><span>Products</span></div>
-<div class="card stat"><b>{{stats.orders}}</b><span>Orders</span></div>
-<div class="card stat"><b>{{stats.customers}}</b><span>Customers</span></div>
-<div class="card stat"><b>{{inr(stats.revenue)}}</b><span>Revenue</span></div>
-<div class="card stat"><b>{{stats.pending}}</b><span>Pending orders</span></div>
-<div class="card stat"><b>{{stats.low_stock}}</b><span>Low stock</span></div>
-<div class="card stat"><b>{{stats.coupons}}</b><span>Coupons</span></div>
-<div class="card stat"><b>{{stats.reviews}}</b><span>Reviews</span></div>
+<div class="card stat reveal"><b data-count="{{stats.products}}">{{stats.products}}</b><span>Products</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.orders}}">{{stats.orders}}</b><span>Orders</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.customers}}">{{stats.customers}}</b><span>Customers</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-money="{{stats.revenue}}">{{inr(stats.revenue)}}</b><span>Revenue</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.pending}}">{{stats.pending}}</b><span>Pending orders</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.low_stock}}">{{stats.low_stock}}</b><span>Low stock</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.coupons}}">{{stats.coupons}}</b><span>Coupons</span><div class="bar"><i></i></div></div>
+<div class="card stat reveal"><b data-count="{{stats.reviews}}">{{stats.reviews}}</b><span>Reviews</span><div class="bar"><i></i></div></div>
 </section>
 
-<section class="card"><h2>Manage</h2><nav>
+<section class="card reveal"><h2>Manage</h2><nav>
 <a href="/admin/">Old Dashboard</a><a href="/admin/products">Products</a>
 <a href="/admin/products/new">+ Add Product</a><a href="/admin/orders">Orders</a>
 <a href="/admin/customers">Customers</a><a href="/admin/coupons">Coupons</a>
@@ -58,11 +107,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <a href="/">View Website</a><a href="/admin/logout">Logout</a>
 </nav></section>
 
-<section class="card" id="add-product"><h2>Add Product</h2>
+<section class="card reveal" id="add-product"><h2>Add Product</h2>
+<span class="chip" id="liveChip">New drop preview ϟ</span>
 <form method="post" action="/admin/products/new" enctype="multipart/form-data">
 <input type="hidden" name="csrf_token" value="{{csrf_token}}">
-<label>Product name *</label><input name="name" required placeholder="Oversized Void Hoodie">
-<div class="row"><div><label>Price (₹) *</label><input name="price" type="number" step="0.01" min="0" required></div>
+<label>Product name *</label><input name="name" id="pName" required placeholder="Oversized Void Hoodie">
+<div class="row"><div><label>Price (₹) *</label><input name="price" id="pPrice" type="number" step="0.01" min="0" required></div>
 <div><label>Discount price (₹)</label><input name="discount_price" type="number" step="0.01" min="0"></div></div>
 <div class="row"><div><label>Stock</label><input name="stock" type="number" min="0" value="0"></div>
 <div><label>SKU</label><input name="sku"></div></div>
@@ -82,43 +132,86 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;b
 <div><label>Colour</label><input name="color_hex[]" type="color" value="#141414"></div></div>
 <div class="row"><div><label>Colour name</label><input name="color_name[]" value="Void Purple"></div>
 <div><label>Colour</label><input name="color_hex[]" type="color" value="#6A0DAD"></div></div>
-<label>Product photos</label><input name="images[]" type="file" accept="image/*" multiple>
+<label>Product photos</label><input name="images[]" id="pImgs" type="file" accept="image/*" multiple>
+<div id="preview"></div>
 <label><input type="checkbox" name="is_active" value="1" checked style="width:auto"> Live on website</label>
 <p><button class="btn" type="submit">Add Product</button></p>
 </form></section>
 
-<section class="card" id="colors"><h2>Colour Change</h2>
-<p class="sub">Website background + brand colours. Save panna udane live aagum.</p>
+<section class="card reveal" id="colors"><h2>Colour Change</h2>
+<p class="sub">Website background + brand colours. Colour pick panna udane inga live preview theriyum, Save panna website-layum live aagum.</p>
 <form method="post" action="/admin2/colors">
 <input type="hidden" name="csrf_token" value="{{csrf_token}}">
 <div class="row">
-<div><label>Background colour 1</label><input type="color" name="bg_gradient_color1" value="{{settings.get('bg_gradient_color1','#000000')}}"></div>
-<div><label>Background colour 2</label><input type="color" name="bg_gradient_color2" value="{{settings.get('bg_gradient_color2','#1A0826')}}"></div>
-<div><label>Background colour 3</label><input type="color" name="bg_gradient_color3" value="{{settings.get('bg_gradient_color3','#6A0DAD')}}"></div>
+<div><label>Background colour 1</label><input type="color" data-var="--c1" name="bg_gradient_color1" value="{{settings.get('bg_gradient_color1','#000000')}}"></div>
+<div><label>Background colour 2</label><input type="color" data-var="--c2" name="bg_gradient_color2" value="{{settings.get('bg_gradient_color2','#1A0826')}}"></div>
+<div><label>Background colour 3</label><input type="color" data-var="--c3" name="bg_gradient_color3" value="{{settings.get('bg_gradient_color3','#6A0DAD')}}"></div>
 <div><label>Primary (black)</label><input type="color" name="color_primary" value="{{settings.get('color_primary','#000000')}}"></div>
 <div><label>Dark purple</label><input type="color" name="color_purple_dark" value="{{settings.get('color_purple_dark','#1A0826')}}"></div>
-<div><label>Purple glow</label><input type="color" name="color_purple_glow" value="{{settings.get('color_purple_glow','#6A0DAD')}}"></div>
+<div><label>Purple glow</label><input type="color" data-var="--glow" name="color_purple_glow" value="{{settings.get('color_purple_glow','#6A0DAD')}}"></div>
 <div><label>White</label><input type="color" name="color_white" value="{{settings.get('color_white','#FFFFFF')}}"></div>
 <div><label>Gray</label><input type="color" name="color_gray" value="{{settings.get('color_gray','#A9A9A9')}}"></div>
 </div><p><button class="btn" type="submit">Save Colours</button></p>
 </form></section>
 
-<section class="card"><h2>Recent Orders</h2>
+<section class="card reveal"><h2>Recent Orders</h2>
 {% if recent_orders %}<table><tr><th>Order</th><th>Status</th><th>Total</th></tr>
 {% for o in recent_orders %}<tr><td><a href="/admin/orders/{{o['id']}}" style="color:#fff">#{{o['id']}}</a></td><td>{{o['status']}}</td><td>{{inr(o['total'])}}</td></tr>{% endfor %}</table>
 {% else %}<p class="sub">Innum orders illa.</p>{% endif %}</section>
 
-<section class="card"><h2>Recent Products</h2>
+<section class="card reveal"><h2>Recent Products</h2>
 {% if recent_products %}<table><tr><th>Product</th><th>Price</th><th>Stock</th></tr>
 {% for p in recent_products %}<tr><td><a href="/admin/products/{{p['id']}}/edit" style="color:#fff">{{p['name']}}</a></td><td>{{inr(p['price'])}}</td><td>{{p['stock']}}</td></tr>{% endfor %}</table>
 {% else %}<p class="sub">Innum products illa.</p>{% endif %}</section>
 </main>
+<a class="fab" href="#add-product" aria-label="Add product">+</a>
 <script>
-// Dress/clothing silhouettes in the background (hoodie + tee outlines).
-const dress='<svg viewBox="0 0 100 100"><path d="M35 18 L18 30 L28 46 L34 40 L34 84 L66 84 L66 40 L72 46 L82 30 L65 18 Q50 30 35 18 Z"/><path d="M42 84 L42 62 L58 62 L58 84"/></svg>';
-document.getElementById('dresses').innerHTML=dress.repeat(42);
-// Storm: tap anywhere on the sky -> lightning answers.
-addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea,label'))return;
-document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');});
-setInterval(()=>{if(Math.random()<.35){document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');}},7000);
+const hoodie='<svg viewBox="0 0 100 100"><path d="M35 22 Q50 8 65 22 L82 34 L74 52 L68 46 L68 86 L32 86 L32 46 L26 52 L18 34 Z"/><path d="M38 24 Q50 36 62 24"/></svg>';
+const tee='<svg viewBox="0 0 100 100"><path d="M35 18 L18 30 L28 46 L34 40 L34 84 L66 84 L66 40 L72 46 L82 30 L65 18 Q50 30 35 18 Z"/><path d="M42 84 L42 62 L58 62 L58 84"/></svg>';
+document.getElementById('dresses').innerHTML=(hoodie+tee).repeat(24);
+// live clock
+const clock=document.getElementById('clock');
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('en-IN',{hour12:true}),500);
+// parallax background
+const dresses=document.getElementById('dresses');
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ dresses.style.transform=`rotate(-8deg) scale(1.15) translate(${x*-24}px,${y*-18}px)`;});
+addEventListener('scroll',()=>{dresses.style.translate=`0 ${scrollY*-0.06}px`},{passive:true});
+// reveal on scroll + animated counters + bars
+function animateNum(el){const money=el.dataset.money!==undefined;
+ const target=parseFloat(money?el.dataset.money:el.dataset.count)||0;const t0=performance.now();
+ (function step(t){const p=Math.min((t-t0)/1100,1),e=1-Math.pow(1-p,3),v=target*e;
+  el.textContent=money?'₹'+Math.round(v).toLocaleString('en-IN'):Math.round(v).toLocaleString('en-IN');
+  if(p<1)requestAnimationFrame(step)})(t0);}
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;
+ en.target.classList.add('in');
+ en.target.querySelectorAll('[data-count],[data-money]').forEach(animateNum);
+ en.target.querySelectorAll('.bar i').forEach((b,i)=>b.style.width=(35+((i*17)%60))+'%');
+ io.unobserve(en.target)}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// glass card tilt (desktop hover / touch drag on stat cards)
+document.querySelectorAll('.stat').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform=`rotateY(${x*10}deg) rotateX(${y*-10}deg) translateY(-3px)`;});
+ c.addEventListener('pointerleave',()=>c.style.transform='');});
+// lightning at tap + ripple
+function strike(x){const b=document.getElementById('bolt');if(x)b.style.left=x+'px';
+ document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');
+ if(navigator.vibrate)navigator.vibrate(16);}
+addEventListener('click',e=>{if(e.target.closest('a,button,input,select,textarea,label'))return;strike(e.clientX);
+ const r=document.createElement('div');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+ document.body.appendChild(r);setTimeout(()=>r.remove(),850);});
+setInterval(()=>{if(Math.random()<.35)strike(innerWidth*(.2+Math.random()*.6))},7000);
+// colour live preview
+document.querySelectorAll('input[type=color][data-var]').forEach(inp=>{
+ inp.addEventListener('input',()=>document.documentElement.style.setProperty(inp.dataset.var,inp.value));});
+// product live chip + photo preview
+const chip=document.getElementById('liveChip'),pn=document.getElementById('pName'),pp=document.getElementById('pPrice');
+function chipUp(){chip.textContent=(pn.value||'New drop')+(pp.value?' · ₹'+Number(pp.value).toLocaleString('en-IN'):'')+' ϟ';}
+pn.addEventListener('input',chipUp);pp.addEventListener('input',chipUp);
+document.getElementById('pImgs').addEventListener('change',e=>{const box=document.getElementById('preview');
+ box.innerHTML='';box.style.display=e.target.files.length?'flex':'none';
+ [...e.target.files].slice(0,8).forEach((f,i)=>{const img=document.createElement('img');
+  img.src=URL.createObjectURL(f);img.style.animationDelay=(i*0.08)+'s';box.appendChild(img);});});
 </script></body></html>

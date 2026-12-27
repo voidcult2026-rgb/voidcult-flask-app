@@ -1,49 +1,105 @@
 <!doctype html>
-<!-- VOID-CULT-NEW-LOGIN v2 storm-dress -->
+<!-- VOID-CULT-DYNAMIC v3 storm-dress-live -->
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VOID CULT — Admin Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;font-family:Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(165deg,#000,#1A0826 55%,#6A0DAD);overflow:hidden}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;min-height:100svh;font-family:Inter,system-ui,sans-serif;color:#fff;overflow:hidden;
+background:linear-gradient(165deg,#000,#1A0826 45%,#6A0DAD 85%,#2a0a45);background-size:220% 220%;animation:bgmove 14s ease-in-out infinite alternate}
+@keyframes bgmove{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden}
-.dresses{position:absolute;inset:-12%;opacity:.20;display:flex;flex-wrap:wrap;gap:30px;transform:rotate(-8deg) scale(1.15)}
-.dresses svg{width:112px;height:112px;stroke:#fff;fill:none;stroke-width:2.4}
-.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 25%,rgba(0,0,0,.82) 100%)}
-.rain{position:absolute;inset:0;background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.07) 26px 27px,transparent 27px 54px);animation:rain .5s linear infinite}
+.dresses{position:absolute;inset:-14%;opacity:.22;display:flex;flex-wrap:wrap;gap:30px;transform:rotate(-8deg) scale(1.15);will-change:transform;transition:transform .35s ease-out}
+.dresses svg{width:112px;height:112px;stroke:#fff;fill:none;stroke-width:2.4;animation:floaty 5s ease-in-out infinite}
+.dresses svg:nth-child(3n){animation-delay:-1.6s}.dresses svg:nth-child(4n){animation-delay:-3s;stroke:#d8b4fe}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(2deg)}}
+.orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:orb 9s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;background:#6A0DAD;top:-90px;left:-70px}.orb.b{width:260px;height:260px;background:#b5179e;bottom:-80px;right:-50px;animation-delay:-4s}
+@keyframes orb{to{transform:translate(50px,40px) scale(1.18)}}
+.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,transparent 22%,rgba(0,0,0,.84) 100%)}
+.rain{position:absolute;inset:-60px 0;background:repeating-linear-gradient(105deg,transparent 0 26px,rgba(255,255,255,.08) 26px 27px,transparent 27px 54px);animation:rain .45s linear infinite;z-index:1}
 @keyframes rain{to{transform:translateY(54px)}}
-.bolt{position:fixed;top:-10px;left:50%;z-index:1;font-size:150px;color:#fff;text-shadow:0 0 34px #c9a7ff,0 0 100px #6A0DAD;opacity:0;transform:translateX(-50%);pointer-events:none}
-body.flash .bolt{animation:bolt .55s ease-out}body.flash{animation:shake .4s}
-@keyframes bolt{0%{opacity:0}15%{opacity:1}35%{opacity:.15}55%{opacity:1}100%{opacity:0}}
+.bolt{position:fixed;top:-14px;left:50%;z-index:3;font-size:170px;line-height:1;color:#fff;text-shadow:0 0 34px #c9a7ff,0 0 110px #6A0DAD;opacity:0;transform:translateX(-50%);pointer-events:none}
+body.flash .bolt{animation:bolt .6s ease-out}body.flash main{animation:shake .4s}
+body.flash:after{content:"";position:fixed;inset:0;background:rgba(220,200,255,.28);z-index:2;pointer-events:none;animation:skyflash .5s ease-out forwards}
+@keyframes skyflash{to{opacity:0}}
+@keyframes bolt{0%{opacity:0;transform:translateX(-50%) scale(.8)}15%{opacity:1}35%{opacity:.15}55%{opacity:1;transform:translateX(-50%) scale(1.06)}100%{opacity:0}}
 @keyframes shake{25%{transform:translateX(2px)}60%{transform:translateX(-2px)}}
-main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
-h1{font-family:"Archivo Black",sans-serif;font-size:clamp(38px,11vw,64px);letter-spacing:3px;margin:0;text-align:center;text-shadow:0 0 30px rgba(106,13,173,.9)}
-.sub{color:#d8ccff;margin:8px 0 22px;text-align:center}
-.card{width:min(420px,100%);background:rgba(10,5,20,.66);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ripple{position:fixed;z-index:3;width:14px;height:14px;border:2px solid #e9d5ff;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);animation:rip .8s ease-out forwards}
+@keyframes rip{to{width:190px;height:190px;opacity:0}}
+.marquee{position:fixed;top:0;left:0;right:0;z-index:2;overflow:hidden;white-space:nowrap;padding:10px 0;font-weight:800;letter-spacing:4px;font-size:12px;color:rgba(255,255,255,.55)}
+.marquee div{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+main{position:relative;z-index:4;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 24px;perspective:900px}
+.live{display:flex;gap:8px;align-items:center;font-size:12px;letter-spacing:2px;color:#e9d5ff;margin-bottom:10px;animation:rise .7s ease both}
+.dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 12px #4ade80;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{transform:scale(1.5);opacity:.55}}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,12vw,68px);letter-spacing:3px;margin:0;text-align:center;
+background:linear-gradient(90deg,#fff,#c9a7ff,#fff,#ff8fab,#fff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite,rise .7s .05s ease both}
+@keyframes shine{to{background-position:250% 0}}
+.sub{color:#d8ccff;margin:10px 0 22px;text-align:center;min-height:22px;animation:rise .7s .12s ease both}
+.sub:after{content:"▌";animation:blink 1s steps(1) infinite;color:#c9a7ff}@keyframes blink{50%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card{width:min(420px,100%);background:rgba(10,5,20,.62);border:1px solid rgba(255,255,255,.24);border-radius:26px;padding:24px;backdrop-filter:blur(16px);
+box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s ease,box-shadow .25s ease;will-change:transform;animation:rise .7s .2s ease both}
 label{display:block;font-size:13px;color:#d8ccff;margin:14px 0 6px}
-input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.5);color:#fff;font-size:16px}
-button{width:100%;margin-top:20px;padding:16px;border:0;border-radius:999px;background:#6A0DAD;color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 0 26px rgba(106,13,173,.8)}
-.flash-msg{background:rgba(120,10,30,.75);border:1px solid #ff5c7a;padding:12px;border-radius:12px;text-align:center}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.5);color:#fff;font-size:16px;transition:.25s}
+input:focus{outline:none;border-color:#c9a7ff;box-shadow:0 0 0 4px rgba(106,13,173,.45),0 0 22px rgba(106,13,173,.7);transform:scale(1.015)}
+button{position:relative;overflow:hidden;width:100%;margin-top:20px;padding:16px;border:0;border-radius:999px;background:linear-gradient(90deg,#6A0DAD,#9d4edd,#b5179e);background-size:200% 100%;color:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 0 26px rgba(106,13,173,.85);transition:.25s;animation:btnbg 4s ease-in-out infinite alternate}
+@keyframes btnbg{to{background-position:100% 0}}
+button:hover{transform:translateY(-2px) scale(1.01)}button:active{transform:scale(.98)}
+button:after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sweep 2.6s ease-in-out infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.flash-msg{background:rgba(120,10,30,.75);border:1px solid #ff5c7a;padding:12px;border-radius:12px;text-align:center;animation:shake .4s}
 .hint{margin-top:16px;font-size:13px;color:#cfc4f5;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="bg" aria-hidden="true"><div class="dresses" id="dresses"></div><div class="rain"></div></div>
-<div class="bolt" aria-hidden="true">ϟ</div>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="dresses" id="dresses"></div><div class="rain"></div></div>
+<div class="marquee" aria-hidden="true"><div>VOID CULT ϟ ENTER THE VOID ϟ ADMIN CONSOLE ϟ VOID CULT ϟ ENTER THE VOID ϟ ADMIN CONSOLE ϟ&nbsp;</div></div>
+<div class="bolt" id="bolt" aria-hidden="true">ϟ</div>
 <main>
-<h1>VOID CULT</h1><p class="sub">Admin Console ϟ tap the sky, lightning answers</p>
-<section class="card">
+<div class="live"><span class="dot"></span>LIVE · <span id="clock">--:--:--</span></div>
+<h1>VOID CULT</h1><p class="sub" id="typed"></p>
+<section class="card" id="card">
 {% with messages = get_flashed_messages(with_categories=true) %}
 {% if messages %}{% for category, message in messages %}<div class="flash-msg {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
 {% endwith %}
-<form method="post">
+<form method="post" id="loginForm">
 <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 <label>Email</label><input type="email" name="email" required autocomplete="username">
 <label>Password</label><input type="password" name="password" required autocomplete="current-password">
-<button type="submit">Enter the Void ϟ</button>
+<button type="submit" id="goBtn">Enter the Void ϟ</button>
 </form>
 <p class="hint">Login panna pudhu full dashboard open aagum</p>
 </section></main>
 <script>
 const hoodie='<svg viewBox="0 0 100 100"><path d="M35 22 Q50 8 65 22 L82 34 L74 52 L68 46 L68 86 L32 86 L32 46 L26 52 L18 34 Z"/><path d="M38 24 Q50 36 62 24"/><path d="M40 70 L60 70 L56 84 L44 84 Z"/></svg>';
-document.getElementById('dresses').innerHTML=hoodie.repeat(60);
-addEventListener('pointerdown',e=>{if(e.target.closest('input,button,a'))return;document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')});
+const tee='<svg viewBox="0 0 100 100"><path d="M35 18 L18 30 L28 46 L34 40 L34 84 L66 84 L66 40 L72 46 L82 30 L65 18 Q50 30 35 18 Z"/></svg>';
+document.getElementById('dresses').innerHTML=(hoodie+tee).repeat(30);
+// live clock
+const clock=document.getElementById('clock');
+setInterval(()=>clock.textContent=new Date().toLocaleTimeString('en-IN',{hour12:true}),500);
+// typewriter subtitle
+const lines=['Admin Console ϟ tap the sky, lightning answers','Dress background · storm mode ON','Full dashboard · products · orders · colours'];
+let li=0,ci=0,del=false;const typed=document.getElementById('typed');
+(function type(){const s=lines[li];typed.textContent=s.slice(0,ci);
+ if(!del&&ci<s.length){ci++;setTimeout(type,42)}else if(!del){del=true;setTimeout(type,1700)}
+ else if(ci>0){ci--;setTimeout(type,18)}else{del=false;li=(li+1)%lines.length;setTimeout(type,250)}})();
+// parallax + card tilt (mouse & touch)
+const dresses=document.getElementById('dresses'),card=document.getElementById('card');
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ dresses.style.transform=`rotate(-8deg) scale(1.15) translate(${x*-26}px,${y*-20}px)`;
+ card.style.transform=`rotateY(${x*7}deg) rotateX(${y*-7}deg)`;});
+addEventListener('pointerleave',()=>card.style.transform='');
+// lightning at tap point + ripple
+function strike(x){const b=document.getElementById('bolt');if(x)b.style.left=x+'px';
+ document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash');
+ if(navigator.vibrate)navigator.vibrate(18);}
+addEventListener('pointerdown',e=>{if(e.target.closest('input,button,a'))return;strike(e.clientX);
+ const r=document.createElement('div');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';
+ document.body.appendChild(r);setTimeout(()=>r.remove(),850);});
+setInterval(()=>{if(Math.random()<.4)strike(innerWidth*(.2+Math.random()*.6))},6000);
+document.getElementById('loginForm').addEventListener('submit',()=>{strike(innerWidth/2);
+ const b=document.getElementById('goBtn');b.textContent='Entering the Void ϟϟϟ';b.disabled=true;});
 </script></body></html>
